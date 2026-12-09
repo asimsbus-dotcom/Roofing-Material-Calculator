@@ -106,7 +106,7 @@
           <div class="flex items-center justify-between mb-3.5 border-b border-surface-700/60 pb-2.5">
             <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-slate-200 flex items-center gap-2">
               <i class="fa-solid fa-location-dot text-brand-500"></i>
-              1. Job & Drop-Off Details
+1. Job & Drop-Off Details
             </h2>
             <span class="text-[11px] text-brand-400 font-semibold bg-brand-500/10 px-2 py-0.5 rounded border border-brand-500/20">RP Format</span>
           </div>
@@ -151,7 +151,7 @@
           <div class="flex items-center justify-between mb-3.5 border-b border-surface-700/60 pb-2.5">
             <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-slate-200 flex items-center gap-2">
               <i class="fa-solid fa-ruler-combined text-brand-500"></i>
-              2. Shingle Specifications & Measurements
+2. Shingle Specifications & Measurements
             </h2>
             <span class="text-xs text-slate-400">Net SQ + Linear Feet</span>
           </div>
@@ -245,7 +245,7 @@
           <div class="flex items-center justify-between mb-3.5 border-b border-surface-700/60 pb-2.5">
             <h2 class="font-heading font-bold text-sm uppercase tracking-wider text-slate-200 flex items-center gap-2">
               <i class="fa-solid fa-boxes-stacked text-brand-500"></i>
-              3. Special Things / Accessories
+3. Special Things / Accessories
             </h2>
             <span class="text-xs text-slate-400">Added to bottom of text list</span>
           </div>
@@ -510,8 +510,8 @@
       synthetic: 10,     // 10 SQ / roll (RoofRunner/DiamondDeck)
       iceWater: 65,      // 65 LF / roll (WinterGuard)
       capNailsSQ: 35,    // 35 SQ / box
-      ridgeVent: 20,     // 20 LF / roll or pack
-      dripEdgeBoxLF: 100,// 100 LF / box (10 pcs of 10ft)
+      ridgeVent: 30,     // 30 LF / roll or pack
+      dripEdgeBoxLF: 250,// 250 LF / box (25 pcs of 10ft)
       nailsSQ: 22        // 22 SQ / box of 1-1/4" coil nails
     };
 
@@ -660,10 +660,10 @@
       // 6. Hand bang cap nails boxes (~35 SQ per box)
       const calcCapNailsBoxes = orderGrossSQ > 0 ? Math.max(1, Math.ceil(orderGrossSQ / activeRates.capNailsSQ)) : 0;
 
-      // 7. Ridge vent rolls/packs (~20 LF / roll)
+      // 7. Ridge vent rolls/packs (~30 LF / roll)
       const calcRidgeVentRolls = ridgeLF > 0 ? Math.ceil(ridgeLF / activeRates.ridgeVent) : 0;
 
-      // 8. Drip edge boxes (Perimeter of full roof, 100 LF per box)
+      // 8. Drip edge boxes (Perimeter of full roof, 250 LF per box)
       const calcDripEdgeBoxes = perimeterLF > 0 ? Math.ceil(perimeterLF / activeRates.dripEdgeBoxLF) : 0;
 
       // 9. 1-1/4" Stinger coil nails boxes (~22 SQ per box)
@@ -749,7 +749,7 @@
           itemText: `Drip edge - ${dripColorText}`,
           qty: getOverride('drip_edge', calcDripEdgeBoxes),
           unit: 'boxes',
-          note: `${perimeterLF} LF total perimeter (100 LF / box)`
+          note: `${perimeterLF} LF total perimeter (${activeRates.dripEdgeBoxLF} LF / box)`
         },
         {
           key: 'stinger_nails',
